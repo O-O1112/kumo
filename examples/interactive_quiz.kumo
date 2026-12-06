@@ -1,0 +1,6 @@
+[kumo v001]
+   print('=== Kumo 數字倍增器 ===')
+   print('請輸入一個數字：')
+   n = input(number)
+   print(f"你輸入的 {n} 乘以 2 等於 {n * 2}！")
+[kumo]

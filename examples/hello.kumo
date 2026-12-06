@@ -1,0 +1,12 @@
+[kumo v001]
+   x = 1234567890
+   y = x + 987654321
+   z = x + y
+   print(z)
+[kumo]
+
+[kumo v001]
+   print('請輸入文字或是數字')
+   a = input(text, number)
+   print(a, '已接收!')
+[kumo]

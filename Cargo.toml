@@ -1,0 +1,13 @@
+[package]
+name = "kumo"
+version = "0.1.0"
+edition = "2021"
+description = "Kumo (v001) - A clean indentation-based programming language powered by a Rust bytecode VM"
+
+[lib]
+name = "kumo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kumo"
+path = "src/main.rs"

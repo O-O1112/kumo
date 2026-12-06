@@ -1,0 +1,24 @@
+[kumo v001]
+   profile = {
+       'name': 'Kumo',
+       'spec': 'v001',
+       'features': ['Bytecode VM', 'Map', 'f-string'],
+   }
+   profile['stars'] = 100
+   print(f"Welcome to {profile['name']} ({profile['spec']})!")
+   print('keys:', keys(profile))
+   print('features:', join(profile['features'], ' + '))
+[kumo]
+
+[kumo v001]
+   # 獨立區塊：前面區塊的 profile 不會外洩到這裡
+   fn fib(n):
+       if n <= 1:
+           return n
+       return fib(n - 1) + fib(n - 2)
+
+   out = []
+   for i in range(0, 8):
+       append(out, fib(i))
+   print('fib(0..7):', out)
+[kumo]
