@@ -307,9 +307,10 @@ impl<'io, 'buf> Vm<'io, 'buf> {
                     let start = self.stack.len().saturating_sub(needed);
                     let flat: Vec<Value> = self.stack.drain(start..).collect();
                     let mut map = KumoMap::default();
-                    for pair in flat.chunks_exact(2) {
-                        let key = match &pair[0] {
-                            Value::Str(s) => s.clone(),
+                    let mut iter = flat.into_iter();
+                    while let (Some(k_val), Some(v_val)) = (iter.next(), iter.next()) {
+                        let key = match k_val {
+                            Value::Str(s) => s,
                             other => {
                                 return Err(self.runtime_err(
                                     line,
@@ -318,7 +319,7 @@ impl<'io, 'buf> Vm<'io, 'buf> {
                                 ));
                             }
                         };
-                        map.insert(key, pair[1].clone());
+                        map.insert(key, v_val);
                     }
                     self.stack.push(Value::Map(Rc::new(RefCell::new(map))));
                 }
